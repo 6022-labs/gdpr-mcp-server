@@ -21,9 +21,9 @@ lint:
 fmt:
 	golangci-lint fmt
 
-# mocks requires the deepsearch-mockgen CLI (github.com/FournyP/deepsearch-mockgen-cli).
+# mocks requires mockgen and github.com/FournyP/deepsearch-mockgen-cli v1.0.9 or later.
 mocks:
-	deepsearch-mockgen -S ./src -O ./tests -A -P
+	deepsearch-mockgen-cli -S ./src -O ./tests -A -P
 
 # hooks installs pinned lefthook + gitleaks into GOPATH/bin and wires the git hooks.
 hooks:
@@ -37,5 +37,5 @@ help:
 	@echo "integration-test - go test integration packages (reads data/)"
 	@echo "lint        - golangci-lint run ./... (needs golangci-lint v2)"
 	@echo "fmt         - golangci-lint fmt, 120-char cap"
-	@echo "mocks       - regenerate mocks (needs deepsearch-mockgen)"
+	@echo "mocks       - regenerate mocks (needs deepsearch-mockgen-cli)"
 	@echo "hooks       - install git hooks (format + secret scan on commit, build/lint/test on push)"
